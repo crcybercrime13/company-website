@@ -15,6 +15,13 @@ import Gallery from '../pages/Gallery/Gallery';
 import Jobs from '../pages/Recruitment/Jobs';
 import ProgramDetail from '../pages/SkillDevelopment/ProgramDetail';
 
+// Admin Components
+import AdminLayout from '../admin/layout/AdminLayout';
+import AdminDashboard from '../admin/pages/AdminDashboard';
+import AdminJobs from '../admin/pages/AdminJobs';
+import AdminApplications from '../admin/pages/AdminApplications';
+import AdminReports from '../admin/pages/AdminReports';
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -30,6 +37,14 @@ const AppRoutes = () => {
         <Route path="contact" element={<Contact />} />
         <Route path="gallery" element={<Gallery />} />
         <Route path="recruitment/jobs" element={<Jobs />} />
+      </Route>
+
+      {/* Admin Routes */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="jobs" element={<AdminJobs />} />
+        <Route path="applications" element={<AdminApplications />} />
+        <Route path="reports" element={<AdminReports />} />
       </Route>
     </Routes>
   );

@@ -7,11 +7,15 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import AppRoutes from './routes/AppRoutes';
 import './index.css';
 
+import { AdminProvider } from './admin/context/AdminContext';
+
 function App() {
   return (
-    <Router>
-      <AppRoutes />
-    </Router>
+    <AdminProvider>
+      <Router>
+        <AppRoutes />
+      </Router>
+    </AdminProvider>
   );
 }
 
