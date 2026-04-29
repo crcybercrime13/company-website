@@ -5,13 +5,20 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown, Shield, Phone, AlertTriangle, Bell, Calendar, HelpCircle, Search, Globe } from 'lucide-react';
+import { Menu, X, ChevronDown, Shield, Phone, AlertTriangle, Bell, Calendar, HelpCircle, Search, Globe, Clock, Upload, Image as ImageIcon } from 'lucide-react';
 import Button from './Button';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false); // Mobile menu toggle state
   const [scrolled, setScrolled] = useState(false); // Tracks scroll position for sticky effects
   const [activeDropdown, setActiveDropdown] = useState(null); // Tracks which mega-menu is active
+  const [showTime, setShowTime] = useState(false);
+  const [hoverTime, setHoverTime] = useState(false);
+
+  const handleTimeClick = () => {
+    setShowTime(true);
+    setTimeout(() => setShowTime(false), 3000);
+  };
 
   // Handle scroll event to trigger background change
   useEffect(() => {
@@ -51,14 +58,13 @@ const Navbar = () => {
         { label: 'Application Status', path: '/recruitment/status' }
       ]
     },
-    { title: 'Gallery', path: '/gallery' },
     { title: 'Contact', path: '/contact' }
   ];
 
   return (
     <div className="fixed w-full z-50">
       {/* Top Bar with Marquee */}
-      <div className="bg-[#2E1F47] text-white py-2 text-[10px] md:text-xs border-b border-white/5 overflow-hidden">
+      <div className="bg-[#2E1F47] text-white py-2 text-[10px] md:text-xs border-b border-white/5">
         <div className="container mx-auto px-4 flex items-center justify-between gap-4 md:gap-8">
           <div className="flex-grow relative overflow-hidden h-5">
             <motion.div 
@@ -74,23 +80,47 @@ const Navbar = () => {
 
           <div className="flex items-center gap-4 shrink-0 z-20">
             <Link to="#" className="hover:text-[#3B82F6] transition-all flex items-center gap-1.5 font-semibold group">
-              <Calendar className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-            </Link>
-            <Link to="#" className="hover:text-[#3B82F6] transition-all flex items-center gap-1.5 font-semibold group border-l border-white/10 pl-4">
-              <HelpCircle className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-            </Link>
-            <Link to="#" className="hover:text-[#3B82F6] transition-all flex items-center gap-1.5 font-semibold group border-l border-white/10 pl-4">
               <Search className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
             </Link>
-            <Link to="#" className="hover:text-[#3B82F6] transition-all flex items-center gap-1.5 font-semibold group border-l border-white/10 pl-4">
-              <Globe className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+
+            {/* Time & Date Button */}
+            <div 
+              onClick={handleTimeClick}
+              onMouseEnter={() => setHoverTime(true)}
+              onMouseLeave={() => setHoverTime(false)}
+              className="hover:text-[#3B82F6] transition-all flex items-center gap-1.5 font-semibold group border-l border-white/10 pl-4 relative cursor-pointer"
+            >
+              <Clock className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+              <AnimatePresence>
+                {(showTime || hoverTime) && (
+                  <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 5 }} className="absolute top-full mt-2 left-1/2 -translate-x-1/2 bg-white text-gray-900 text-xs py-1.5 px-3 rounded-lg shadow-xl whitespace-nowrap z-50 font-bold border border-gray-100">
+                    {new Date().toLocaleString()}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Image Icon with Dropdown */}
+            <div className="relative group hover:text-[#3B82F6] transition-all flex items-center gap-1.5 font-semibold border-l border-white/10 pl-4 cursor-pointer">
+              <ImageIcon className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+              {/* Dropdown */}
+              <div className="absolute top-full right-0 mt-3 w-32 bg-white text-gray-800 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden border border-gray-100 transform origin-top-right group-hover:scale-100 scale-95">
+                <Link to="/gallery" className="block px-4 py-2.5 text-xs font-bold hover:bg-blue-50 hover:text-blue-600 transition-colors border-b border-gray-50">Gallery</Link>
+                <Link to="/media" className="block px-4 py-2.5 text-xs font-bold hover:bg-blue-50 hover:text-blue-600 transition-colors border-b border-gray-50">Media</Link>
+                <Link to="/uploads" className="block px-4 py-2.5 text-xs font-bold hover:bg-blue-50 hover:text-blue-600 transition-colors">Uploads</Link>
+              </div>
+            </div>
+
+            {/* Reach Us Button */}
+            <Link to="/contact" className="hover:text-white bg-blue-600 hover:bg-blue-500 px-4 py-1.5 rounded-full transition-all flex items-center gap-1.5 font-bold group ml-2 shadow-[0_0_10px_rgba(37,99,235,0.4)] hover:shadow-[0_0_15px_rgba(37,99,235,0.6)]">
+              <Phone className="w-3 h-3 group-hover:scale-110 transition-transform" /> Reach Us
             </Link>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <nav className={`transition-all duration-300 ${scrolled ? 'bg-primary-nav shadow-2xl py-1.5' : 'bg-primary-nav/95 backdrop-blur-md py-3'}`}>
+      <nav className={`transition-all duration-300 ${scrolled ? 'bg-primary-nav shadow-2xl py-1.5' : 'bg-primary-nav py-3'}`}>
       <div className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
         

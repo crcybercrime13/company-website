@@ -13,21 +13,21 @@ const AdminReports = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+      <div className="flex justify-between items-center bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Crime Reports</h2>
-          <p className="text-sm text-gray-500">Manage cyber crime submissions and case status</p>
+          <h2 className="text-2xl font-extrabold text-gray-900">Crime Reports</h2>
+          <p className="text-sm text-gray-500 mt-1">Manage cyber crime submissions and case status</p>
         </div>
-        <div className="bg-red-50 p-3 rounded-xl flex items-center gap-3">
-          <ShieldAlert className="text-red-500 w-6 h-6" />
+        <div className="bg-red-500/10 p-4 rounded-2xl flex items-center gap-4">
+          <ShieldAlert className="text-red-600 w-8 h-8" />
           <div>
-            <p className="text-xs text-gray-500">Total Reports</p>
-            <p className="font-bold text-gray-800">{reports.length}</p>
+            <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Total Reports</p>
+            <p className="text-xl font-black text-gray-900">{reports.length}</p>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left min-w-[800px]">
             <thead className="bg-gray-50 text-gray-600 text-sm">
@@ -42,21 +42,21 @@ const AdminReports = () => {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {reports.length > 0 ? reports.map((report) => (
-                <tr key={report.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="p-4 text-gray-500 text-sm whitespace-nowrap">{report.date}</td>
-                  <td className="p-4 font-medium text-gray-800">{report.name}</td>
-                  <td className="p-4 text-sm text-gray-600">
+                <tr key={report.id} className="hover:bg-red-50/50 transition-colors border-b border-gray-50 last:border-0">
+                  <td className="p-4 text-gray-500 text-sm whitespace-nowrap font-medium">{report.date}</td>
+                  <td className="p-4 font-bold text-gray-900">{report.name}</td>
+                  <td className="p-4 text-sm text-gray-600 font-medium">
                     <div>{report.email}</div>
                     <div>{report.phone}</div>
                   </td>
-                  <td className="p-4 text-sm text-gray-600">
+                  <td className="p-4 text-sm text-gray-600 font-medium">
                     <p className="line-clamp-2" title={report.complaint}>{report.complaint}</p>
                   </td>
                   <td className="p-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${
-                      report.status === 'Case Solved' ? 'bg-green-100 text-green-700' :
-                      report.status === 'Under Investigation' ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-red-100 text-red-700'
+                    <span className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shadow-sm inline-block border ${
+                      report.status === 'Case Solved' ? 'bg-green-100 text-green-700 border-green-200' :
+                      report.status === 'Under Investigation' ? 'bg-yellow-100 text-yellow-700 border-yellow-200' :
+                      'bg-red-100 text-red-700 border-red-200'
                     }`}>
                       {report.status}
                     </span>

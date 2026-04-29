@@ -20,21 +20,21 @@ const AdminApplications = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+      <div className="flex justify-between items-center bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Job Applications</h2>
-          <p className="text-sm text-gray-500">Track and manage candidate statuses</p>
+          <h2 className="text-2xl font-extrabold text-gray-900">Job Applications</h2>
+          <p className="text-sm text-gray-500 mt-1">Track and manage candidate statuses</p>
         </div>
-        <div className="bg-blue-50 p-3 rounded-xl flex items-center gap-3">
-          <FileText className="text-blue-500 w-6 h-6" />
+        <div className="bg-blue-500/10 p-4 rounded-2xl flex items-center gap-4">
+          <FileText className="text-blue-600 w-8 h-8" />
           <div>
-            <p className="text-xs text-gray-500">Total Applications</p>
-            <p className="font-bold text-gray-800">{applications.length}</p>
+            <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Total Applications</p>
+            <p className="text-xl font-black text-gray-900">{applications.length}</p>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white overflow-hidden">
         <table className="w-full text-left">
           <thead className="bg-gray-50 text-gray-600 text-sm">
             <tr>
@@ -46,14 +46,14 @@ const AdminApplications = () => {
           </thead>
           <tbody className="divide-y divide-gray-100">
             {applications.length > 0 ? applications.map((app) => (
-              <tr key={app.id} className="hover:bg-gray-50 transition-colors">
-                <td className="p-4 font-medium text-gray-800">{app.applicantName}</td>
-                <td className="p-4 text-gray-600">{app.jobTitle}</td>
+              <tr key={app.id} className="hover:bg-blue-50/50 transition-colors border-b border-gray-50 last:border-0">
+                <td className="p-4 font-bold text-gray-900">{app.applicantName}</td>
+                <td className="p-4 text-gray-600 font-medium">{app.jobTitle}</td>
                 <td className="p-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                    app.status === 'Selected' ? 'bg-green-100 text-green-700' :
-                    app.status === 'Rejected' ? 'bg-red-100 text-red-700' :
-                    'bg-blue-100 text-blue-700'
+                  <span className={`px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm inline-block ${
+                    app.status === 'Selected' ? 'bg-green-100 text-green-700 border border-green-200' :
+                    app.status === 'Rejected' ? 'bg-red-100 text-red-700 border border-red-200' :
+                    'bg-blue-100 text-blue-700 border border-blue-200'
                   }`}>
                     {app.status}
                   </span>

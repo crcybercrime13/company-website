@@ -1,8 +1,10 @@
 import React, { useState, useContext } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ShieldAlert, X } from 'lucide-react';
 import { AdminContext } from '../admin/context/AdminContext';
 
 const ReportCrimeModal = () => {
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const { addReport } = useContext(AdminContext);
   const [formData, setFormData] = useState({
@@ -26,14 +28,16 @@ const ReportCrimeModal = () => {
 
   return (
     <>
-      {/* Floating Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="fixed left-6 bottom-6 z-50 bg-red-600 hover:bg-red-700 text-white rounded-full p-4 shadow-2xl flex items-center gap-3 transition-transform hover:scale-105"
-      >
-        <ShieldAlert className="w-6 h-6" />
-        <span className="font-bold hidden md:inline">Report Cyber Crime</span>
-      </button>
+      {/* Floating Button - Hidden on Home Page */}
+      {location.pathname !== '/' && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="fixed left-6 bottom-6 z-50 bg-red-600 hover:bg-red-700 text-white rounded-full p-4 shadow-2xl flex items-center gap-3 transition-transform hover:scale-105"
+        >
+          <ShieldAlert className="w-6 h-6" />
+          <span className="font-bold hidden md:inline">Report Cyber Crime</span>
+        </button>
+      )}
 
       {/* Modal Overlay */}
       {isOpen && (
